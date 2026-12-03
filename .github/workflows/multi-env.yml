@@ -1,0 +1,54 @@
+name: Multi Env Deploy
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: multi-env
+
+jobs:
+  plan:
+    runs-on: self-hosted
+    strategy:
+      matrix:
+        environment: [dev, stage, prod]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false
+      - run: terraform init
+      - run: terraform plan -var environment=${{ matrix.environment }} -state=${{ matrix.environment }}.tfstate
+
+  dev:
+    needs: plan
+    runs-on: self-hosted
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false
+      - run: terraform init
+      - run: terraform apply -auto-approve -var environment=dev -state=dev.tfstate
+
+  stage:
+    needs: dev
+    runs-on: self-hosted
+    environment: stage
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false
+      - run: terraform init
+      - run: terraform apply -auto-approve -var environment=stage -state=stage.tfstate
+
+  prod:
+    needs: stage
+    runs-on: self-hosted
+    environment: prod
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false
+      - run: terraform init
+      - run: terraform apply -auto-approve -var environment=prod -state=prod.tfstate
