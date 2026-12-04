@@ -12,5 +12,5 @@ jobs:
   docker:
     uses: ./.github/workflows/docker-reusable.yml
     with:
-      image_name: sample-web-app
+      image_name: sample-web-app-1
     secrets: inherit
