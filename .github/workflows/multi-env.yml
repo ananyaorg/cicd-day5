@@ -1,8 +1,5 @@
 name: Multi Env Deploy
 
-on:
-  workflow_dispatch:
-
 defaults:
   run:
     working-directory: multi-env
