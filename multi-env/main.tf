@@ -4,5 +4,5 @@ variable "environment" {
 
 resource "local_file" "hello" {
   content  = "Hello from ${var.environment}"
-  filename = "${path.module}/hello-${var.environment}.txt"
+  filename = "${path.module}/hello-${var.environment}-1.txt"
 }
