@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           clean: false
-      - run: terraform init
+      - run: terraform int
       - run: terraform apply -auto-approve -var environment=stage -state=stage.tfstate
 
   prod:
